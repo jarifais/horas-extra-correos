@@ -4,7 +4,7 @@
 :root{color-scheme:light;--ink:#142b42;--muted:#526478;--line:#dce4ec;--paper:#fff;--bg:#f4f7fa;--gold:#ffcc42;--teal:#176b58}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:20px 14px 50px}header{background:var(--ink);color:white;padding:25px 20px}header div{max-width:1032px;margin:auto}h1{font-size:clamp(24px,5vw,36px);margin:0}header p{margin:4px 0;color:#d3dfe9}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 14px #142b4208}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted)}.metric strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar h2{flex:1;margin:0}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}.weekday{text-align:center;color:var(--muted);font-size:12px}.day{min-height:94px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;overflow:hidden;font-size:12px;color:var(--ink)}.day b{font-size:16px}.day span{font-size:10px}.day em{font-size:12px;font-style:normal;font-weight:700}.day.sabado{background:#e8f0fa}.day.festivo{background:#fff0eb}.day.eve{background:#fff3cb}.day.has{border-color:var(--teal);border-width:2px}.day.chosen{outline:2px solid #142b42;outline-offset:1px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end}label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #b8c5d2;border-radius:8px;padding:9px;background:white;color:var(--ink);min-height:40px}button{border:1px solid #aebdcb;border-radius:9px;background:white;color:var(--ink);padding:8px 13px;font-weight:650;cursor:pointer;min-height:40px}button.primary{background:var(--gold);border-color:#e2b52e}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3279c5;outline-offset:2px}small,.hint{color:var(--muted);font-size:12px}.error{color:#a12727}.notice{font-weight:600}.track{height:9px;background:#e6ecf2;border-radius:10px;overflow:hidden;margin:12px 0}.track div{height:100%;background:var(--teal)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}td button{font-size:12px;min-height:32px;padding:4px 8px}details summary{font-weight:700;cursor:pointer}a{color:#145c92}footer{color:var(--muted);font-size:12px} @media(max-width:480px){main{padding:10px 8px 35px}.panel{padding:12px}.cal{gap:3px}.day{min-height:85px;padding:4px}.day span{font-size:9px}.day em{font-size:11px}}
 </style></head>
 <body><header><div><h1>Horas extra <span style="color:#ffcc42">/ Correos</span></h1><p>Calendario laboral · Registro de jornada · Previsión de cobros</p></div></header>
-<main><section class="panel"><div class="toolbar"><h2 id="monthTitle"></h2><button id="prev" aria-label="Mes anterior">‹</button><button id="today">Hoy</button><button id="next" aria-label="Mes siguiente">›</button></div><div class="metrics" id="metrics"></div><div class="track"><div id="bar"></div></div><p id="annual" class="notice"></p><details><summary>Horas previas al registro (<span id="openingYear"></span>)</summary><form id="openingForm"><div class="fields"><label>Horas ya realizadas<input id="openingHours" type="number" min="0" max="1000" step="1" required></label><label>Minutos<input id="openingMins" type="number" min="0" max="59" step="1" required></label></div><p class="hint">Solo horas computables no registradas en el historial. Se descuentan del límite anual sin añadir importes a la nómina. No vuelvas a registrarlas como servicios sin ajustar este saldo.</p><button type="submit">Guardar horas previas</button></form></details><div id="calendar" class="cal"></div><p class="hint">Laborable: blanco · sábado: azul · festivo/domingo: rojo · vísperas especiales: amarillo · borde verde: registros. Pulsa una fecha para añadir o consultar.</p></section>
+<main><section class="panel" id="cloud"><h2>Cuenta y sincronización</h2><p id="cloudStatus" role="status">Modo local. Tus datos todavía no están sincronizados.</p><form id="cloudLogin"><div class="fields"><label>Correo electrónico<input id="cloudEmail" type="email" autocomplete="username" required></label><label>Contraseña<input id="cloudPassword" type="password" autocomplete="current-password" minlength="8" required></label></div><p><button class="primary" type="submit">Iniciar sesión</button> <button type="button" id="cloudRegister">Crear cuenta</button></p></form><div id="cloudActions" hidden><button id="cloudSync" type="button">Sincronizar ahora</button> <button id="cloudLogout" type="button">Cerrar sesión</button></div><p class="hint">Los cambios se guardan primero en el dispositivo y después en tu cuenta. Si dos dispositivos modifican los datos a la vez, no se sobrescriben automáticamente. Exporta una copia antes de resolver un conflicto.</p></section><section class="panel"><div class="toolbar"><h2 id="monthTitle"></h2><button id="prev" aria-label="Mes anterior">‹</button><button id="today">Hoy</button><button id="next" aria-label="Mes siguiente">›</button></div><div class="metrics" id="metrics"></div><div class="track"><div id="bar"></div></div><p id="annual" class="notice"></p><details><summary>Horas previas al registro (<span id="openingYear"></span>)</summary><form id="openingForm"><div class="fields"><label>Horas ya realizadas<input id="openingHours" type="number" min="0" max="1000" step="1" required></label><label>Minutos<input id="openingMins" type="number" min="0" max="59" step="1" required></label></div><p class="hint">Solo horas computables no registradas en el historial. Se descuentan del límite anual sin añadir importes a la nómina. No vuelvas a registrarlas como servicios sin ajustar este saldo.</p><button type="submit">Guardar horas previas</button></form></details><div id="calendar" class="cal"></div><p class="hint">Laborable: blanco · sábado: azul · festivo/domingo: rojo · vísperas especiales: amarillo · borde verde: registros. Pulsa una fecha para añadir o consultar.</p></section>
 <section class="panel"><h2>Registrar servicio</h2><form id="entry"><div class="fields">
 <label>Fecha<input id="date" type="date" required></label><label>Inicio<input id="start" type="time" value="15:00" required></label><label>Horas<input id="hours" type="number" min="0" max="24" step="1" value="4" required></label><label>Minutos<input id="minutes" type="number" min="0" max="59" step="1" value="0" required></label><label>Tarifa<select id="kind"><option value="auto">Automática por horario</option><option value="laboral">Laborable</option><option value="nocturna">Nocturna</option><option value="sabado">Sábado</option><option value="festivo">Domingo/festivo</option></select></label><label>Estado<select id="status"><option value="planned">Planificada</option><option value="done">Realizada</option><option value="paid">Cobrada</option></select></label><label>Compensación<select id="comp"><option value="money">Económica</option><option value="rest">Descanso ya disfrutado en ≤4 meses</option><option value="force">Fuerza mayor acreditada (abonada)</option></select></label></div><p id="preview" class="notice"></p><button class="primary" type="submit">Guardar servicio</button> <button type="button" id="cancelEdit" hidden>Cancelar edición</button></form>
 <p class="hint">El cálculo automático separa medianoche y nocturnidad laborable (22:00–07:00); festivos y sábados prevalecen como aproximación. Si una instrucción específica establece otro criterio, selecciona la tarifa manualmente. No registra la jornada ordinaria ni verifica descansos legales.</p></section>
@@ -15,6 +15,7 @@
 <section class="panel"><details><summary>Configuración y tarifas</summary><p class="hint">Tarifas iniciales: 2026. Para otros ejercicios, actualízalas antes de registrar. Los registros conservan el precio aplicado originalmente. Calendario precargado: Murcia capital 2026; para otros años o municipios modifica la lista.</p><form id="settings"><div class="fields" id="rates"></div><div class="fields"><label>Límite anual personal (h)<input id="limit" type="number" min="0" max="1000" step="1" required></label><label>Festivos (AAAA-MM-DD separados por comas)<textarea id="holidays" rows="3"></textarea></label></div><p><button class="primary">Guardar configuración</button></p></form></details></section>
 <section class="panel"><h2>Datos y privacidad</h2><div class="toolbar"><button id="backup">Exportar copia JSON</button><label>Restaurar copia JSON<input type="file" id="restore" accept=".json,application/json"></label><button id="print">Imprimir / PDF</button></div><p class="hint">Datos guardados únicamente en este navegador. Exporta una copia para no perderlos. No se envían a GitHub ni a servidores.</p></section>
 <footer>Herramienta independiente, no oficial de Correos. Jornada completa. Fuentes: <a href="https://www.csif.es/es/noticia/portada/nacionalentidadespublicasestatales/articulo/100212">tarifas 2026</a> · <a href="https://www.csif.es/gl/noticia/portada/nacionalentidadespublicasestatales/articulo/100705">Navidad 2026</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430">Estatuto de los Trabajadores, art. 35</a> · <a href="https://sede.murcia.es/calendario-dias-inhabiles">festivos de Murcia</a>.</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
 "use strict";
 function dateKey(d){return d.toISOString().slice(0,10)}
@@ -26,7 +27,7 @@ function cents(minutes,rate){return Math.round(minutes*rate/60)}
 function nextMonth(s){const d=new Date(s.slice(0,7)+"-01T12:00:00Z");d.setUTCMonth(d.getUTCMonth()+1);return dateKey(d).slice(0,7)}
 const $=id=>document.getElementById(id), euro=n=>(n/100).toLocaleString("es-ES",{style:"currency",currency:"EUR"}), duration=n=>Math.floor(n/60)+" h "+(n%60? n%60+" min":""), labels={laboral:"Laborable",nocturna:"Nocturna",sabado:"Sábado",festivo:"Domingo/festivo",bufanda:"Bufanda",module:"Módulo víspera",other:"Complemento"}, states={planned:"Planificada",done:"Realizada",paid:"Cobrada"}, defaults={rates:{laboral:1385,nocturna:1603,sabado:1699,festivo:2264,bufanda:11748,module:9820},limit:80,opening:{},holidays:["01-01","01-06","03-19","04-02","04-03","04-07","05-01","06-09","08-15","09-15","10-12","12-07","12-08","12-25"].map(x=>"2026-"+x),items:[]};
 const storageKey="horas-extra-correos-v1";let state;try{state=JSON.parse(localStorage.getItem(storageKey))||structuredClone(defaults)}catch(e){state=structuredClone(defaults)}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));return true}catch(e){alert("No se pudo guardar en el navegador. Exporta una copia antes de cerrar.");return false}}
+function persist(){try{if(cloudUser){cloudDirty=true;saveCloudCache();scheduleCloud()}else localStorage.setItem(storageKey,JSON.stringify(state));return true}catch(e){alert("No se pudo guardar en el navegador. Exporta una copia antes de cerrar.");return false}}
 function localDate(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 let selected=localDate(),month=selected.slice(0,7),editing=null,draft=null;
 function dateValid(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+"T12:00:00Z"))&&dateKey(new Date(s+"T12:00:00Z"))===s}
@@ -66,4 +67,94 @@ $("settings").onsubmit=e=>{e.preventDefault();try{const dates=listDates($("holid
 $("backup").onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state},null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="horas-extra-copia-"+localDate()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $("restore").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(x.version!==1||!Array.isArray(x.items)||(x.opening!==undefined&&(!x.opening||typeof x.opening!=="object"||Array.isArray(x.opening)||!Object.entries(x.opening).every(([y,n])=>/^\d{4}$/.test(y)&&Number.isSafeInteger(n)&&n>=0&&n<=60059)))||!Array.isArray(x.holidays)||!x.holidays.every(dateValid)||!Number.isFinite(x.limit)||x.limit<0||!Object.keys(defaults.rates).every(k=>Number.isSafeInteger(x.rates?.[k])&&x.rates[k]>=0)||!x.items.every(i=>typeof i.id==="string"&&dateValid(i.date)&&Object.hasOwn(labels,i.kind)&&Object.hasOwn(states,i.status)&&Number.isSafeInteger(i.gross)&&i.gross>=0&&Number.isInteger(i.minutes)&&i.minutes>=0&&/^\d{4}-\d{2}$/.test(i.pay)))throw Error("Copia inválida.");if(confirm("¿Sustituir los datos locales por esta copia?")){state={rates:Object.fromEntries(Object.keys(defaults.rates).map(k=>[k,x.rates[k]])),limit:x.limit,opening:x.opening||{},holidays:x.holidays,items:x.items};persist();settingsView();bonusDefault();render();setRemainingTarget(false)}}catch(e){alert(e.message)}e.target.value=""};
 $("print").onclick=()=>window.print();$("from").value=selected;const d=new Date(month+"-01T12:00:00Z");$("to").value=month+"-"+new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();$("payMonth").value=nextMonth(selected);settingsView();bonusDefault();setDate(selected);setRemainingTarget(false);
+
+let cloudClient=null,cloudUser=null,cloudRevision=null,cloudDirty=false,cloudBusy=false,cloudTimer=null,cloudGeneration=0;
+const cloudTable="user_overtime_state",cloudRedirect="https://jarifais.github.io/horas-extra-correos/";
+function cloudMessage(message){$("cloudStatus").textContent=message}
+function cloudCacheKey(uid){return storageKey+":account:"+uid}
+function localGuest(){try{return JSON.parse(localStorage.getItem(storageKey))||structuredClone(defaults)}catch{return structuredClone(defaults)}}
+function accountCache(uid){try{return JSON.parse(localStorage.getItem(cloudCacheKey(uid)))}catch{return null}}
+function saveCloudCache(){if(cloudUser)localStorage.setItem(cloudCacheKey(cloudUser.id),JSON.stringify({payload:state,revision:cloudRevision,dirty:cloudDirty}))}
+function validCloudState(x){return !!x&&typeof x==="object"&&Array.isArray(x.items)&&Array.isArray(x.holidays)&&Number.isFinite(x.limit)&&x.limit>=0&&Object.keys(defaults.rates).every(k=>Number.isSafeInteger(x.rates?.[k])&&x.rates[k]>=0)&&x.holidays.every(dateValid)&&x.items.every(i=>i&&typeof i.id==="string"&&dateValid(i.date)&&Object.hasOwn(labels,i.kind)&&Object.hasOwn(states,i.status)&&Number.isSafeInteger(i.gross)&&i.gross>=0&&Number.isInteger(i.minutes)&&i.minutes>=0&&typeof i.pay==="string")&&(!x.opening||Object.entries(x.opening).every(([y,n])=>/^\d{4}$/.test(y)&&Number.isSafeInteger(n)&&n>=0))}
+function refreshCloudView(){settingsView();bonusDefault();setDate(selected);setRemainingTarget(false)}
+function lockCloudUi(lock){for(const x of document.querySelectorAll("main > section"))if(x.id!=="cloud")x.inert=lock;for(const k of ["cloudSync","cloudLogout","cloudRegister"])$(k).disabled=lock;$("cloudLogin").querySelector("button[type=submit]").disabled=lock}
+function scheduleCloud(){clearTimeout(cloudTimer);if(cloudUser)cloudTimer=setTimeout(()=>syncCloud(),700)}
+async function syncCloud(manual=false){
+ if(!cloudUser||cloudBusy||!cloudClient)return;
+ const uid=cloudUser.id,gen=cloudGeneration;cloudBusy=true;
+ if(manual)lockCloudUi(true);
+ try{
+  const read=await cloudClient.from(cloudTable).select("payload,revision").eq("user_id",uid).maybeSingle();
+  if(read.error)throw read.error;if(gen!==cloudGeneration)return;const remote=read.data;
+  if(cloudDirty){
+   if(remote&&Number(remote.revision)!==cloudRevision || !remote&&cloudRevision!==null){
+    if(!manual){cloudMessage("Conflicto: hay cambios en otro dispositivo. Los cambios locales están conservados. Pulsa Sincronizar ahora.");return}
+    if(!remote||!validCloudState(remote.payload)){cloudMessage("Conflicto no resuelto. Exporta tus datos locales antes de continuar.");return}
+    if(!confirm("Hay cambios en otro dispositivo. ¿Guardar una copia local de tus cambios pendientes y cargar la versión de la nube? Pulsa Cancelar para conservar los cambios actuales."))return;
+    localStorage.setItem(cloudCacheKey(uid)+":conflict:"+Date.now(),JSON.stringify(state));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,...state},null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="horas-extra-conflicto-"+localDate()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    state=structuredClone(remote.payload);cloudRevision=Number(remote.revision);cloudDirty=false;saveCloudCache();refreshCloudView();
+   }else{
+    const snapshot=JSON.stringify(state),revision=(cloudRevision||0)+1,record={payload:JSON.parse(snapshot),revision,updated_at:new Date().toISOString()};
+    const write=remote?await cloudClient.from(cloudTable).update(record).eq("user_id",uid).eq("revision",cloudRevision).select("revision").maybeSingle():await cloudClient.from(cloudTable).insert({user_id:uid,...record}).select("revision").single();
+    if(write.error)throw write.error;if(gen!==cloudGeneration)return;if(!write.data)throw Error("Otra sesión modificó los datos. Vuelve a sincronizar.");
+    cloudRevision=Number(write.data.revision);cloudDirty=JSON.stringify(state)!==snapshot;saveCloudCache();
+   }
+  }else if(remote&&Number(remote.revision)!==cloudRevision){
+   if(!validCloudState(remote.payload))throw Error("Datos remotos no válidos. Se conserva la copia local.");
+   state=structuredClone(remote.payload);cloudRevision=Number(remote.revision);saveCloudCache();refreshCloudView();
+  }else if(!remote&&cloudRevision===null){
+   cloudDirty=true;saveCloudCache();
+  }
+  cloudMessage(cloudDirty?"Cambios pendientes de sincronizar.":"Sincronizado · "+(cloudUser.email||"Cuenta privada"));
+ }catch(e){cloudMessage("No se pudo sincronizar. Datos locales conservados. "+(e.message||"Error de conexión"));return}
+ finally{cloudBusy=false;if(manual)lockCloudUi(false)}
+ if(cloudDirty)scheduleCloud();
+}
+async function activateCloud(user){
+ if(user?.id===cloudUser?.id)return;
+ clearTimeout(cloudTimer);cloudGeneration++;cloudUser=user||null;cloudDirty=false;cloudRevision=null;
+ $("cloudLogin").hidden=!!user;$("cloudActions").hidden=!user;
+ if(!user){state=localGuest();refreshCloudView();cloudMessage("Modo local. Los datos de tu cuenta permanecen separados.");return}
+ lockCloudUi(true);
+ try{
+  const cache=accountCache(user.id);
+  if(cache&&validCloudState(cache.payload)){state=cache.payload;cloudRevision=cache.revision??null;cloudDirty=!!cache.dirty;refreshCloudView()}
+  else{
+   state=structuredClone(defaults);refreshCloudView();
+   const {data,error}=await cloudClient.from(cloudTable).select("payload,revision").eq("user_id",user.id).maybeSingle();
+   if(error)throw error;
+   if(data){if(!validCloudState(data.payload))throw Error("Datos remotos no válidos");state=data.payload;cloudRevision=Number(data.revision)}
+   else{const guest=localGuest();if(validCloudState(guest)&&JSON.stringify(guest)!==JSON.stringify(defaults)&&confirm("¿Importar los datos locales de este dispositivo a tu nueva cuenta?"))state=guest;cloudDirty=true}
+   saveCloudCache();refreshCloudView();
+  }
+ }catch(e){cloudUser=null;cloudDirty=false;cloudRevision=null;state=localGuest();refreshCloudView();$("cloudLogin").hidden=false;$("cloudActions").hidden=true;await cloudClient.auth.signOut({scope:"local"});cloudMessage("No se pudo cargar la cuenta. Se conserva el modo local. "+(e.message||""));return}
+ finally{lockCloudUi(false)}
+ await syncCloud(true);
+}
+async function authAction(register){
+ if(!cloudClient)return;const form=$("cloudLogin");if(!form.reportValidity())return;
+ lockCloudUi(true);
+ try{
+ const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+ const response=register?await cloudClient.auth.signUp({email,password,options:{emailRedirectTo:cloudRedirect}}):await cloudClient.auth.signInWithPassword({email,password});
+ if(response.error)throw response.error;
+ $("cloudPassword").value="";
+ if(response.data.session)await activateCloud(response.data.session.user);else cloudMessage("Revisa tu correo para confirmar la cuenta. Después inicia sesión aquí.");
+ }catch(e){cloudMessage("No se pudo "+(register?"crear la cuenta":"iniciar sesión")+". "+(e.message||""))}
+ finally{lockCloudUi(false)}
+}
+async function initCloud(){
+ if(!window.supabase){cloudMessage("No hay conexión con la biblioteca de autenticación. Modo local disponible.");return}
+ cloudClient=window.supabase.createClient("https://mtyyuouzezndibjtdqsv.supabase.co","sb_publishable_CgKPL8Cot-ikEkUOl_TVIQ_g9kdLXIa",{auth:{storageKey:"horas-extra-auth-v1"}});
+ $("cloudLogin").onsubmit=e=>{e.preventDefault();authAction(false)};
+ $("cloudRegister").onclick=()=>authAction(true);
+ $("cloudSync").onclick=()=>syncCloud(true);
+ $("cloudLogout").onclick=async()=>{if(cloudDirty&&!confirm("Hay cambios pendientes guardados en este dispositivo. ¿Cerrar sesión?"))return;const {error}=await cloudClient.auth.signOut({scope:"local"});if(error){cloudMessage(error.message);return}await activateCloud(null)};
+ cloudClient.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")setTimeout(()=>activateCloud(null),0);else if(session?.user&&session.user.id!==cloudUser?.id)setTimeout(()=>activateCloud(session.user),0)});
+ window.addEventListener("online",()=>syncCloud());window.addEventListener("focus",()=>syncCloud());
+ const {data,error}=await cloudClient.auth.getSession();if(error)cloudMessage(error.message);else if(data.session)await activateCloud(data.session.user);
+}
+initCloud().catch(e=>cloudMessage("Modo local. "+(e.message||"No se pudo iniciar la sincronización.")));
+
 </script></body></html>
